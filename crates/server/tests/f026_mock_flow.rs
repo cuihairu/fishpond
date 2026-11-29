@@ -181,7 +181,7 @@ async fn mock_end_to_end_flow() {
     );
     let http = build_router(AppState::new(store.clone(), keys));
 
-    // ── 授权 authorize ──────────────────────────────────────────
+    // ── authorize ───────────────────────────────────────────────
     // Register the seeded account (reruns hit the unique conflict).
     let (status, created) = call_json(
         &http,
@@ -264,7 +264,7 @@ async fn mock_end_to_end_flow() {
     assert_eq!(authorized["state"], "AUTHORIZED");
     assert_eq!(authorized["credential_id"], credential_id.as_str());
 
-    // ── Webhook 订阅（在发消息前，扇出才接得到） ────────────────
+    // ── webhook subscribe (before send, for fan-out to catch it) ─
     // The webhook phase runs in its own per-run tenant: fan-out is
     // tenant-scoped, so the fixed mock tenant would pile up
     // subscriptions (and due deliveries) across reruns.
@@ -287,7 +287,7 @@ async fn mock_end_to_end_flow() {
         .await
         .expect("subscribe");
 
-    // ── 消息 message ────────────────────────────────────────────
+    // ── message ─────────────────────────────────────────────────
     let text = format!("flow ping {token}");
     let send = SendMessageRequest {
         conversation: ConversationId::parse(SEED_CONVERSATION).expect("seed conversation id"),
@@ -382,7 +382,7 @@ async fn mock_end_to_end_flow() {
         recorded.body
     );
 
-    // ── 商品 catalog ────────────────────────────────────────────
+    // ── catalog ─────────────────────────────────────────────────
     let ctx = CallContext::read(tenant.clone(), AccountId::parse(SEED_ACCOUNT).expect("id"));
     let products = routed!(
         &upstream,
@@ -395,7 +395,7 @@ async fn mock_end_to_end_flow() {
     .expect("list_products");
     assert!(!products.is_empty(), "the seeded catalog is reachable");
 
-    // ── 订单 orders：无 scope 映射 → 对任意 key 不可路由 ────────
+    // ── orders: no scope mapping → unroutable for any key ───────
     let all_scope = flow_key(&SCOPE_ALL);
     let denied = upstream
         .route(
@@ -411,7 +411,7 @@ async fn mock_end_to_end_flow() {
         "orders:manage is not routable, not scope-denied: {denied:?}"
     );
 
-    // ── 操作 operations（REST 幂等生命周期） ────────────────────
+    // ── operations (REST idempotent lifecycle) ──────────────────
     let op_id = unique_entity("op", &token);
     let op_key = unique_entity("opidem", &token);
     let (status, created) = call_json(
@@ -450,7 +450,7 @@ async fn mock_end_to_end_flow() {
     assert_eq!(status, StatusCode::OK, "{closed}");
     assert_eq!(closed["state"], "SUCCEEDED");
 
-    // ── SSE：重放整个日志（Last-Event-ID: 0）含本轮事件 ─────────
+    // ── SSE: replay the whole log (Last-Event-ID: 0), including this run's events ─
     let request = Request::builder()
         .method("GET")
         .uri(format!(

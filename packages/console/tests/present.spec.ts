@@ -1,3 +1,4 @@
+// i18n-keep: assertions target operator-facing UI copy in the console
 // F035: the presentation rules — UNKNOWN renders as an observational
 // state (never silently as healthy), actions follow the domain state
 // machines exactly, and permission views say what a key may do
@@ -105,7 +106,7 @@ describe("operator-facing text", () => {
 
   it("describes api problems as data, with the server's detail", () => {
     const problem = new ApiError(
-      { type: "https://fishpond.dev/problems/scope-denied", title: "scope denied", status: 403, detail: "需要 sessions:write" },
+      { type: "https://fishpond.dev/problems/scope-denied", title: "scope denied", status: 403, detail: "sessions:write required" },
       "forbidden",
     );
     const text = describeError(problem);

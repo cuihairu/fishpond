@@ -312,7 +312,7 @@ async fn delivery_settle_paths_and_replay() {
     );
     assert_eq!(rows[0].attempts, 1, "the stored attempt count survives");
 
-    // Replay (重投) revives the abandoned row with a fresh budget.
+    // Replay (manual redelivery) revives the abandoned row with a fresh budget.
     let revived = store
         .replay_delivery(&tenant, &dead.id, ts(7_000))
         .await

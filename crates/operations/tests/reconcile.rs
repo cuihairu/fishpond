@@ -1,6 +1,6 @@
 //! F015 acceptance: the reconcile loop over real rows — deadline
 //! reaping (including the worker-wins race), account probing
-//! (resolve/unknown/refresh/skip) and manual verification (人工核对),
+//! (resolve/unknown/refresh/skip) and manual verification,
 //! all through the domain state machines with the audit trail as the
 //! record of *why* each account moved. Runs against the env-gated test
 //! database, skipping when CI has none.

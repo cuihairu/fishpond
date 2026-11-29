@@ -1,7 +1,7 @@
 //! F018 acceptance (service side): subscribe behind the SSRF guard,
 //! fan out with idempotency, sign deliveries, retry transient failures
 //! on the backoff schedule, abandon permanent ones and exhausted
-//! budgets, and replay (重投) on demand. The transport is a mock —
+//! budgets, and manual redelivery on demand. The transport is a mock —
 //! real HTTP is the F032+ red line.
 
 use std::sync::Mutex;
@@ -469,7 +469,7 @@ async fn replay_revives_a_budget_and_resends() {
         DeliveryStatus::Abandoned
     );
 
-    // 重投: fresh budget, due immediately, and the endpoint now accepts.
+    // Manual redelivery: fresh budget, due immediately, and the endpoint now accepts.
     let transport = MockTransport::new(vec![]);
     service
         .replay(&tenant, &id, ts(9_000))

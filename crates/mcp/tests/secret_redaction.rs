@@ -1,5 +1,5 @@
 //! Secret redaction: API keys must never appear in logs or error text
-//! (§安全红线), while still being correlatable via their redacted display.
+//! (§ security red line), while still being correlatable via their redacted display.
 
 mod common;
 

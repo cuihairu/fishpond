@@ -1,3 +1,4 @@
+// i18n-keep: assertions target operator-facing UI copy in the console
 // @vitest-environment happy-dom
 // F035: the mounted shell — tabs, the UNKNOWN observational badge,
 // the takeover panel, and the permission strip must render from the

@@ -2,7 +2,7 @@
 //! storage CAS. T01 = registration + heartbeat, T02 = renewable lease
 //! terms, T20 = steal semantics and generation fencing. (The T-numbers
 //! come from the external plan document; the mapping follows the F012
-//! TODO line's wording: 注册/心跳 → T01, lease/generation → T02, CAS →
+//! TODO line's wording: registration/heartbeat → T01, lease/generation → T02, CAS →
 //! T20.) Skipped when `FISHPOND_TEST_DATABASE_URL` is unset.
 
 mod common;

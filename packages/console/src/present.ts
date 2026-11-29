@@ -10,14 +10,14 @@ import { ApiError, type ProblemKind } from "./api.js";
 export type Tone = "healthy" | "warn" | "dead" | "busy" | "done" | "observe";
 
 const KIND_LABELS: Record<ProblemKind, string> = {
-  forbidden: "权限不足",
-  missing: "对象不存在",
-  invalid: "请求无效",
-  conflict: "状态冲突",
-  unauthorized: "未认证",
-  reauth: "需要重新授权",
-  server: "控制面错误",
-  other: "未知错误",
+  forbidden: "权限不足",  // i18n-keep
+  missing: "对象不存在",  // i18n-keep
+  invalid: "请求无效",  // i18n-keep
+  conflict: "状态冲突",  // i18n-keep
+  unauthorized: "未认证",  // i18n-keep
+  reauth: "需要重新授权",  // i18n-keep
+  server: "控制面错误",  // i18n-keep
+  other: "未知错误",  // i18n-keep
 };
 
 /** Renders an unix-ms instant for operators. */
@@ -66,14 +66,14 @@ const OPERATION_TONES: Record<string, Tone> = {
   CANCELLED: "done",
 };
 
-const UNKNOWN_ACCOUNT_NOTE = "账户状态无法观测，这不代表健康与否";
+const UNKNOWN_ACCOUNT_NOTE = "账户状态无法观测，这不代表健康与否";  // i18n-keep
 
 function stateView(state: string, tones: Record<string, Tone>, note?: string): StateView {
   const tone = tones[state];
   if (tone === undefined) {
     throw new Error(`unknown state name: ${state}`);
   }
-  return tone === "observe" ? { tone, observation: note ?? `${state} 仅是观测结果` } : { tone };
+  return tone === "observe" ? { tone, observation: note ?? `${state} 仅是观测结果` } : { tone };  // i18n-keep
 }
 
 /** Tone for an AccountState token; throws on names outside the machine. */

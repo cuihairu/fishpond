@@ -1,4 +1,4 @@
-//! Resource alerts (F030 资源告警): threshold rules over a queue-depth
+//! Resource alerts (F030 resource alerts): threshold rules over a queue-depth
 //! snapshot and mailbox samples, raising monitor incident drafts.
 //! Evaluation is pure; opening the incident into the shared
 //! [`fishpond_monitor::IncidentLog`] is the caller's move, so a firing

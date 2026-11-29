@@ -1,4 +1,4 @@
-//! Secret redaction for logs, errors and tool output (§安全红线).
+//! Secret redaction for logs, errors and tool output (§ security red line).
 
 /// Renders a redacted, log-safe display form of an API key.
 ///

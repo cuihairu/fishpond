@@ -2,12 +2,12 @@ name: Daily Build (nightly)
 
 on:
   schedule:
-    # 离峰非整点：每天 03:43 UTC（北京时间 11:43），避开 GitHub Actions 高峰
+    # Off-peak non-round minute: 03:43 UTC daily (11:43 Beijing), away from the Actions rush
     - cron: '43 3 * * *'
-  workflow_dispatch: # 手动触发必建
+  workflow_dispatch: # manual trigger must always build
 
 permissions:
-  contents: write # 创建/更新 nightly tag/Release 需要
+  contents: write # needed to create/update the nightly tag and release
 
 concurrency:
   group: fishpond-nightly-release
@@ -23,9 +23,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # 需要完整历史做 48h 判断
+          fetch-depth: 0 # full history needed for the 48h staleness check
 
-      # 48h 停滞门：仅对 schedule 生效；workflow_dispatch 跳过检查必建
+      # 48h stagnation gate: schedule only; workflow_dispatch skips the check and always builds
       - name: Stagnation gate (48h no new commits on main → skip)
         if: github.event_name == 'schedule'
         id: stagnation
@@ -74,7 +74,7 @@ jobs:
       - name: Build release
         run: cargo build --release --target ${{ matrix.target }}
 
-      # node 面（packages/sdk + 前端）只在 linux 跑与打包
+      # node surface (packages/sdk + frontend) runs and packs on linux only
       - name: Node install/lint/test/build (linux only)
         if: matrix.os == 'ubuntu-latest'
         run: |
@@ -83,7 +83,7 @@ jobs:
           pnpm run test
           pnpm run build
 
-      # SDK 再生成守门（同 ci.yml sdk job：漂移即红）
+      # SDK regenerate gate (same as the ci.yml sdk job: any drift goes red)
       - name: SDK regenerate gate (linux only)
         if: matrix.os == 'ubuntu-latest'
         uses: actions/setup-go@v5

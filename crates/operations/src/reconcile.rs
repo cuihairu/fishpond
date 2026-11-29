@@ -19,7 +19,7 @@
 //!   the attempt concurrently wins its CAS and the reaper records the
 //!   attempt as contested instead of fighting.
 //!
-//! **Manual verification** (人工核对) is the operator's entry into the
+//! **Manual verification** is the operator's entry into the
 //! same loop: [`Reconciler::confirm_manual`] applies a human decision
 //! through the same state machine, and every step — automatic or
 //! manual — appends an [`fishpond_storage::ObservationRecord`] so the
@@ -397,7 +397,7 @@ impl Reconciler {
         }
     }
 
-    /// Applies a human verification (人工核对) at `at`: `confirmed` must
+    /// Applies a human verification at `at`: `confirmed` must
     /// be a confirmed state (`ONLINE`/`OFFLINE` — a human asserting
     /// "unverified" is not a verification), `operator` names who decided,
     /// and `justification` (optional) is recorded on the audit trail —

@@ -438,7 +438,7 @@ mod tests {
             MessageId::parse("m-1").unwrap(),
             ConversationId::parse("c-1").unwrap(),
             MessageDirection::Outbound,
-            "可以，下午发出。",
+            "Sure, it ships this afternoon.",
             ts(1),
         )
         .unwrap();

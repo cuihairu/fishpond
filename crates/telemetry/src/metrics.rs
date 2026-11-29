@@ -1,4 +1,4 @@
-//! In-process metrics registry (F030 指标): counters and gauges with
+//! In-process metrics registry (F030 metrics): counters and gauges with
 //! sorted-label keys, a snapshot for tests/dashboards and a text
 //! rendering for logs. No external framework — the export face grows
 //! with the control plane (F031 exercises it under load).

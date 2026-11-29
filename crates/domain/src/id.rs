@@ -142,7 +142,7 @@ mod tests {
         ));
         // non-ascii is also rejected by the charset rule
         assert!(matches!(
-            AccountId::parse("账号-1"),
+            AccountId::parse("账号-1"), // i18n-keep
             Err(DomainError::InvalidId {
                 reason: IdInvalidReason::BadCharset,
                 ..

@@ -16,7 +16,7 @@
 //!    failures re-park the row on an exponential schedule up to
 //!    [`MAX_ATTEMPTS`]; permanent failures abandon it. Delivery is
 //!    at-least-once: receivers dedup on the event id.
-//! 4. **Replay** — [`WebhookService::replay`] (重投) revives any
+//! 4. **Replay** — [`WebhookService::replay`] (manual redelivery) revives any
 //!    delivery with a fresh retry budget.
 //!
 //! The transport is injected ([`WebhookTransport`]): tests and CI use
@@ -286,7 +286,7 @@ impl WebhookService {
         Ok(report)
     }
 
-    /// Manual redelivery (重投): resets a delivery — from any status,
+    /// Manual redelivery: resets a delivery — from any status,
     /// including delivered and abandoned — to pending with a fresh
     /// retry budget, due immediately.
     pub async fn replay(

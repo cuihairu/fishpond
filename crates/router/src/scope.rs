@@ -6,7 +6,7 @@
 //! hold. Capabilities with no frozen scope (`orders:manage`, and any
 //! future upstream face) are *not routable* — a key's privileges never
 //! conjure a missing scope, so unconfirmed upstream surfaces stay
-//! unreachable (§red line: 未确认 Provider 不得启用).
+//! unreachable (§ red line: unconfirmed providers must not be enabled).
 //!
 //! Precedence, evaluated in order:
 //! 1. **RBAC scope** — the resolved key must hold the capability's

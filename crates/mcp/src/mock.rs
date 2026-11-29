@@ -185,21 +185,21 @@ fn seed_default_tenant(state: &mut SharedState) {
             message_id: "m-1".into(),
             conversation_id: "conv-1".into(),
             direction: MessageDirection::Inbound,
-            text: "你好，这个今天能发货吗？".into(),
+            text: "你好，这个今天能发货吗？".into(), // i18n-keep
             sent_at: "2026-11-25T08:05:00Z".into(),
         },
         Message {
             message_id: "m-2".into(),
             conversation_id: "conv-1".into(),
             direction: MessageDirection::Outbound,
-            text: "可以，下午发出。".into(),
+            text: "可以，下午发出。".into(), // i18n-keep
             sent_at: "2026-11-25T08:10:00Z".into(),
         },
         Message {
             message_id: "m-3".into(),
             conversation_id: "conv-2".into(),
             direction: MessageDirection::Inbound,
-            text: "能便宜 20 吗？".into(),
+            text: "能便宜 20 吗？".into(), // i18n-keep
             sent_at: "2026-11-25T07:35:00Z".into(),
         },
     ];

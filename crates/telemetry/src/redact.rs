@@ -1,4 +1,4 @@
-//! Redaction scan (F030 脱敏扫描): the last line of defense before a
+//! Redaction scan (F030 redaction scan): the last line of defense before a
 //! string reaches a log, event, metric label or CLI line. Two layers:
 //!
 //! 1. **Known secrets** — the caller's configured credentials, replaced

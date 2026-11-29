@@ -8,7 +8,7 @@
 //! - Tools are 1:1 wrappers of REST semantics; no business logic lives here.
 //! - Authorization reuses the API key + scope model; the stdio transport
 //!   reads `FISHPOND_API_KEY`, the HTTP transport reads request headers.
-//! - Secrets never appear in logs, errors or tool output (§安全红线).
+//! - Secrets never appear in logs, errors or tool output (§ security red line).
 //! - The only CI target is Mock (§7.3); real providers stay disabled (F032).
 //!
 //! The service seam ([`services`]) is the integration point for the real

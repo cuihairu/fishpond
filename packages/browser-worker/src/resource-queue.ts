@@ -1,7 +1,7 @@
 /**
  * Resource queue (F021): bounds how many browser resources (contexts,
  * pages) run at once, starts tasks strictly in call order, and gives
- * the caller a backpressure signal (F024's 浏览器背压 builds on it).
+ * the caller a backpressure signal (F024's browser backpressure builds on it).
  *
  * The queue never swallows task errors: each task's failure rejects
  * only that task's promise, and the slot frees for the next task.

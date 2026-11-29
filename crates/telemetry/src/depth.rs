@@ -1,4 +1,4 @@
-//! Queue-depth collection (F030 队列深度): one snapshot over the durable
+//! Queue-depth collection (F030 queue depth): one snapshot over the durable
 //! queues — operations by state, attempts in flight and past deadline,
 //! consumer lag — plus in-process mailbox samples pushed in by the
 //! actor plane. A snapshot is the alert rules' input.

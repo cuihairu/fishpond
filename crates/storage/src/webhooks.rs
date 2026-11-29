@@ -520,7 +520,7 @@ impl Store {
         Ok(())
     }
 
-    /// Manual redelivery (重投): resets a delivery to `pending` with a
+    /// Manual redelivery: resets a delivery to `pending` with a
     /// fresh retry budget, due immediately. Works from any status.
     pub async fn replay_delivery(
         &self,

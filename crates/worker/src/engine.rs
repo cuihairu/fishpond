@@ -4,7 +4,7 @@
 //! breaker-protected) and the browser engine (the F021/F023 Node
 //! page worker, whose wire bridge lands with the control plane).
 //!
-//! Downgrade policy (按能力降级), in preference order:
+//! Downgrade policy (capability-based), in preference order:
 //!
 //! 1. **API lane** — route through the capability router. Its
 //!    fail-closed gates are terminal (scope/config problems must not

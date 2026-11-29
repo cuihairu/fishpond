@@ -4,17 +4,17 @@
 //! The HTTP/SSE socket layer lands with the REST work (F025); this is
 //! the session machinery it will drive, deterministic and mock-only:
 //!
-//! * **权限** — opening a session requires the F007 `events:read`
+//! * **Permissions** — opening a session requires the F007 `events:read`
 //!   scope on the caller's resolved key; the gate is fail-closed and
 //!   the session is bound to the key's tenant, so a valid key simply
 //!   cannot stream another tenant's log.
-//! * **回放 / 续订** — a session streams the tenant log from a cursor:
+//! * **Replay / resume** — a session streams the tenant log from a cursor:
 //!   a live subscribe starts at the log head ("from now", or at the
 //!   stored checkpoint when that is further ahead), and the client's
 //!   explicit `Last-Event-ID` opens replay (the client is
 //!   authoritative for history). Pages are bounded and the log is the
 //!   truth, so replay never skips.
-//! * **慢消费者** — live pages check the consumer's lag (log head
+//! * **Slow consumers** — live pages check the consumer's lag (log head
 //!   minus cursor) before fetching. Past [`StreamPolicy::lag_horizon`]
 //!   the session reports [`StreamError::SlowConsumer`] with the
 //!   `Last-Event-ID` to reconnect at: the server drops the connection

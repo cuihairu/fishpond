@@ -1,3 +1,4 @@
+<!-- i18n-keep: file is operator-facing UI copy, excluded from the comment drain -->
 <script setup lang="ts">
 import { computed, ref, shallowRef } from "vue";
 

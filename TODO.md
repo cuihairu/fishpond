@@ -759,3 +759,7 @@
     - 错误消息只含 target 与状态/传输信息；origin 本身不带凭据（构造期拒绝），无凭据可泄
     - CI 无浏览器时 fetch 面照常跑（纯 HTTP，无浏览器依赖），browser 集成按 `browserAvailable()` skip——与既有 skip 模式一致
   - Commit: f3f805c（实现+测试+导出+IN_PROGRESS 标记）
+
+- [x] I18N-DRAIN · P1 · 存量中文注释翻译下一批（40 文件/批，完成后勾此写新一条接力；全仓归零则只勾不写）——I18N-DRAIN-001
+  - 结果（2026-11-29 batch 1）：非 test 源码 CJK 复查归零（`git ls-files | grep 源码 | xargs grep -l "[一-龥]" | grep -v _test` 去豁免后 0 行）——注释/log/error 早已全英文，无需翻译；全部存量 CJK 属豁免并已登记：6 个 console .vue 文件头 `<!-- i18n-keep: operator-facing UI copy -->`（用户可见 UI 文案，⑤i18n 豁免）、present.ts 10 行错误文案行尾 `// i18n-keep`（含 UNKNOWN 观测备注，console tests 断言其文案）、crates/domain/src/id.rs:145 与 crates/mcp/src/mock.rs:188/195/202 fixture 行尾 `// i18n-keep`（mock 平台中文会话样本与 CJK id 解析用例，翻译即改变被测语义）
+- [ ] I18N-DRAIN · P1 · 存量中文注释翻译下一批（40 文件/批，完成后勾此写新一条接力；全仓归零则只勾不写）——I18N-DRAIN-002：batch 2 范围=6 个 Rust test 文件的中文注释翻译（crates/events/tests/f018_webhooks.rs、crates/mcp/tests/secret_redaction.rs、crates/operations/tests/reconcile.rs、crates/server/tests/f026_mock_flow.rs、crates/storage/tests/webhooks.rs、crates/worker/tests/f012_worker_lifecycle.rs）；packages/console/tests/app.spec.ts 与 present.spec.ts 断言豁免 UI 文案 → i18n-keep 登记不翻

@@ -75,6 +75,10 @@ jobs:
         run: cargo build --release --target ${{ matrix.target }}
 
       # node surface (packages/sdk + frontend) runs and packs on linux only
+      - name: Setup pnpm (linux only)
+        if: matrix.os == 'ubuntu-latest'
+        uses: pnpm/action-setup@v4
+
       - name: Node install/lint/test/build (linux only)
         if: matrix.os == 'ubuntu-latest'
         run: |
@@ -104,7 +108,9 @@ jobs:
         shell: bash
         run: |
           mkdir -p stage
-          find "target/${{ matrix.target }}/release" -maxdepth 1 -type f -executable \
+          # BSD find (macOS) has no -executable; match on permission bits instead
+          # (-perm -111 works on both GNU and BSD find, cargo bins are 755).
+          find "target/${{ matrix.target }}/release" -maxdepth 1 -type f -perm -111 \
             | while read -r f; do cp "$f" stage/; done
           tar -czf "fishpond-nightly-${{ matrix.target }}.tar.gz" -C stage .
 

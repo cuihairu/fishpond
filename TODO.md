@@ -764,3 +764,12 @@
   - 结果（2026-11-29 batch 1，24 文件）：非 test 源码注释/log/error 译英——crates/events/src/{stream,webhooks}.rs、crates/mcp/src/{lib,redact}.rs、crates/operations/src/reconcile.rs、crates/router/src/scope.rs、crates/storage/src/webhooks.rs、crates/telemetry/src/{alerts,depth,metrics,redact}.rs、crates/worker/src/engine.rs、crates/domain/src/dto.rs（测试语料消息）、packages/browser-worker/src/resource-queue.ts、packages/console/src/present.ts、.github/workflows/nightly.yml（7 条注释）；UI/语料豁免登记：6 个 console .vue 文件头 `<!-- i18n-keep: operator-facing UI copy -->`（用户可见 UI 文案）、present.ts 10 行行尾 `// i18n-keep`（console tests 断言其文案）、crates/domain/src/id.rs:145 与 crates/mcp/src/mock.rs:188/195/202 行尾 `// i18n-keep`（CJK id 解析用例与 mock 平台中文会话样本，翻译即改变被测语义）
 - [x] I18N-DRAIN · P1 · 存量中文注释翻译下一批（40 文件/批，完成后勾此写新一条接力；全仓归零则只勾不写）——I18N-DRAIN-002
   - 结果（2026-11-29 batch 2，8 文件，与 batch 1 同批落地）：6 个 Rust test 文件注释译英（crates/events/tests/f018_webhooks.rs、crates/mcp/tests/secret_redaction.rs、crates/operations/tests/reconcile.rs、crates/server/tests/f026_mock_flow.rs、crates/storage/tests/webhooks.rs、crates/worker/tests/f012_worker_lifecycle.rs）；packages/console/tests/{app,present}.spec.ts 文件头 i18n-keep 登记（断言豁免 UI 文案不翻）、present.spec.ts 非断言输入 detail 译英；代码文件 CJK 复查 unkept=0（余量仅在 .md 散文文档，不在注释翻译范围）——注释面归零，不再写接力项
+
+- [x] MNT-001 browser-worker 偶发 unhandled rejection：hidden 条件悬空 promise（2026-11-29 记录的现象，2026-12-02 修）
+  - Dependencies: F023（DONE）
+  - Implementation files: packages/browser-worker/src/conditions.ts, packages/browser-worker/src/page-object.test.ts
+  - 现象与根因：本机门禁偶发 `locator.isVisible: Target page, context or browser has been closed` unhandled rejection（栈：conditions.ts:60 ← page-object.ts:119 ← browser-worker.ts:68 ← page-object.test.ts:169），且 25/25 全过、重跑 3/4 干净。根因是双 bug：`hidden()` 的 check 写成 `return !page.locator(...).isVisible()`——`!` 作用于 Promise 对象恒得 false，内部 probe 悬空无人观察，页面被 `context.close()` 提前关闭时悬空 promise reject 即成 unhandled rejection；同时 `hidden` 语义恒 false（永不成立）
+  - 修复：`return !(await …)` 消除悬空；op-4 的破坏性 post 改用真实可见的 `[data-testid="go"]`（原选择器 `out` 是空 span，Playwright 判不可见——原断言靠 bug 才通过）；新增 op-5「hidden 对不存在选择器成立」锁死语义（带 bug 时 ok 必为 false，回归即抓）
+  - Commands and actual results: `pnpm vitest run` ×5 连跑 → 26/26 全绿零 unhandled；`pnpm -r run lint` 3 包过；`pnpm -r run test` → sdk 36 + console 28 + browser-worker 26；`pnpm -r run build` → 全过
+  - Limitations: 关闭竞态无法确定性复现，op-5 以语义锁代替竞态复现；CI 无 chromium 时集成面照旧 skip
+  - Commit: 062af6c（conditions.ts 修复 + op-4 改造 + op-5 新增）

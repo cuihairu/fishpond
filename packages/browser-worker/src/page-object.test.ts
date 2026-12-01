@@ -172,7 +172,10 @@ suite("page objects, conditions and evidence", () => {
         run: (context) =>
           runOperation(context.page, {
             name: "post-gated",
-            post: [hidden('[data-testid="out"]')],
+            // `go` is visible on the fixture page, so `hidden` must
+            // genuinely probe the page (and fail) — an empty span like
+            // `out` is invisible and would let the condition hold.
+            post: [hidden('[data-testid="go"]')],
             run: async (page) => page.textContent('[data-testid="title"]'),
           }),
       });
@@ -180,6 +183,28 @@ suite("page objects, conditions and evidence", () => {
       expect(outcome.stage).toBe("post");
       expect(outcome.value).toBe("mock form");
       expect(outcome.post[0]?.ok).toBe(false);
+      expect(outcome.post[0]?.name).toContain("hidden");
+    } finally {
+      await worker.stop();
+    }
+  });
+
+  it("holds a hidden post-condition when the selector is absent", async () => {
+    const worker = makeWorker();
+    try {
+      const outcome = await worker.run({
+        taskId: "op-5",
+        target: "form",
+        run: (context) =>
+          runOperation(context.page, {
+            name: "hidden-holds",
+            post: [hidden('[data-testid="missing"]')],
+            run: async (page) => page.textContent('[data-testid="title"]'),
+          }),
+      });
+      expect(outcome.ok).toBe(true);
+      expect(outcome.stage).toBeNull();
+      expect(outcome.post[0]?.ok).toBe(true);
       expect(outcome.post[0]?.name).toContain("hidden");
     } finally {
       await worker.stop();

@@ -57,7 +57,10 @@ export function hidden(selector: string): Condition {
   return {
     name: `hidden ${selector}`,
     async check(page: Page): Promise<boolean> {
-      return !page.locator(selector).isVisible();
+      // await before negating: `!promise` would test the promise object
+      // (always truthy), leave the probe unobserved, and its rejection
+      // would surface as an unhandled rejection when the page closes.
+      return !(await page.locator(selector).isVisible());
     },
   };
 }

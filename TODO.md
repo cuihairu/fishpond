@@ -679,7 +679,7 @@
     - KEK 不重封：迁移不解密 envelope（跨节点零明文暴露）；跨 KEK 轮换的 rewrap 归密钥管理面
     - drain_node 继承 migrate_off 的逐账号快照 O(n·m)（见 F013 行，优化留后续）
   - Commit: 0433274（节点 drain）, 5ef454b（profile 迁移）, a01470a（多节点 compose）
-- [ ] F038 授权测试环境 Provider 灰度、契约回归与故障 runbook（依赖 F028,F030,F032,F033）— BLOCKED：依赖 F032/F033（均待授权红线解除）；授权未确认前不实现真实连接、不灰度，Mock 是唯一 CI 目标
+- [ ] F038 授权测试环境 Provider 灰度、契约回归与故障 runbook（依赖 F028,F030,F032,F033）— BLOCKED：F032 部分永久死亡（闲鱼无公开 API）；F033 已完成（2026-12-02，浏览器内执行形态，见 DONE 行授权范围裁定）；剩余卡点是**真实灰度环境授权未给出**——授权未确认前不实现真实连接、不灰度，Mock 是唯一 CI 目标。若授权灰度：范围=f033 浏览器面在操作员配置 origin 上的接线（RemotePageProvider+AuthorizedWebSession+TakeoverGate 已备），并须明示 anti-content/x-mini-wua 不可生成、只能恢复链的天花板（docs/api-audit-vs-refs.md §4）
 
 ## M4（F039–F041）：稳定性和发布
 

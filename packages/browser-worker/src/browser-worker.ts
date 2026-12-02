@@ -79,6 +79,15 @@ export class BrowserWorker {
     });
   }
 
+  /**
+   * The shared browser, for callers that manage their own contexts
+   * (authorized web sessions, F033). Such contexts must be closed
+   * before `stop()` — they are not the worker's to clean up.
+   */
+  async sharedBrowser(): Promise<Browser> {
+    return this.ensureBrowser();
+  }
+
   /** Closes the shared browser (idempotent). */
   async stop(): Promise<void> {
     const browser = this.browser;

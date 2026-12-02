@@ -101,7 +101,8 @@ jobs:
             --doc crates/server/tests/fixtures/openapi.json \
             --ts packages/sdk/src/client.ts \
             --py sdk/python/fishpond/__init__.py \
-            --go sdk/go/fishpond
+            --go sdk/go/client.go \
+            --gomod sdk/go/go.mod
           git diff --exit-code || (echo "SDK drift detected — regenerate and commit" && exit 1)
 
       - name: Stage artifacts

@@ -583,7 +583,24 @@
 ## M3（F032–F038）：真实授权能力逐项验收、Console、SDK、多节点
 
 - [ ] F032 已批准官方 API 适配；未获授权项保留禁用（依赖 F001,F004,F025）— BLOCKED（事实结论 2026-11-27 用户确认）：闲鱼没有公开的第三方 API/开放平台，官方授权路径不存在；本项永久 BLOCKED，除非阿里官方开放渠道
-- [ ] F033 已允许网页操作适配；授权流程与页面回归（依赖 F001,F023,F024）— BLOCKED：待授权范围确认
+- [x] F033 已允许网页操作适配；授权流程与页面回归（依赖 F001,F023,F024）— DONE（2026-12-02，用户令「F033 继续完成」解除 BLOCKED）
+  - Dependencies: F001 DONE, F023 DONE, F024 DONE
+  - Implementation files: packages/browser-worker/src/{web-session.ts,takeover-gate.ts,web-session.test.ts,takeover-gate.test.ts}, packages/browser-worker/src/browser-worker.ts（sharedBrowser 入口）, packages/browser-worker/src/index.ts（导出）
+  - 授权范围裁定（2026-12-02）：采用**浏览器内执行**形态——F033 标题即「网页操作适配」，F034/F035 两处遗留明确指向「页面代理/凭据注入浏览器会话」；直调 mtop/WS 协议属 F032 已死路径与协议逆向产物范畴（audit §4 裁定由授权决定，授权指令未点名直调），不触碰。真实平台 URL/cookie/选择器零入库，CI 全程 Mock fixture（红线不变）
+  - Commands and actual results:
+    - `pnpm -r run lint` 3 包过；`pnpm -r run test` → sdk 36 + console 28 + browser-worker **41**（26→41：takeover-gate 11 + web-session 4；本机 chromium 真跑非跳过）；`pnpm -r run build` 全过
+    - 稳定性：browser-worker 41/41 ×4 连跑（初跑+3 复跑）零失败
+  - 实现要点：
+    - **授权流程**：`AuthorizedWebSession.open(browser, provider, state, probe)`——操作员供给 storageState（凭据文档：不落日志、不驻留会话实例）、装进新 context、provider serve 探针 target、F023 条件探针成立才授权；探针失败/serve 失败一律先关 context 再抛（fail-closed，无半开会话）；`WebSessionRejected` 只带探针名+target
+    - **凭据自动注入**（F035 遗留的浏览器侧原语）：storageState 装载即注入原语；控制面接线（console authorize 动作取凭据→下发 worker）归控制面任务（worker 仍无控制面链路，F021 起遗留）
+    - **接管权限框**（F034 遗留「实时通道」的授权面）：`TakeoverGate.open(token)` verify-before-use 有界窗口；`TakeoverDenied` 三态 invalid/expired/unavailable 全 fail-closed（验证器意外故障也拒）；服务端 expiresAt 原样采纳绝不本地延长；`maxWindowMs` 只可缩短；`httpTakeoverVerifier` 适配 F034 POST /takeover/verify 契约（X-Takeover-Token 无 bearer、404/坏体→invalid、传输失败→unavailable）；**token 在一切错误消息中零出现（测试锁死）**
+    - **页面回归**：fixture 套件 4 例（授权成功+门控操作、探针失败+凭据不泄+context 归零、serve 失败 fail-closed、takeover 窗口组合+无授权拒绝）+ takeover-gate 11 例（窗口/上限缩短/不延长/本地过期判定/透传拒绝/意外故障 fail-closed/三路径 token 脱敏 + http 契约 4 例——后 11 例纯逻辑 CI 无浏览器也跑）
+  - Limitations / BLOCKED reasons:
+    - 真实平台页面选择器/URL 不在本包（红线）：真实模式 = 操作员配置的 RemotePageProvider origin + 操作员供给探针与 storageState；F038 灰度环境落地时接线
+    - 接管「实时视图」（操作员远端看见页面画面）未实现——本交付是权限框与操作面；可视化中继归 Console 后续
+    - 长操作的窗口中途撤销检测未做（verify-before-use + `remainingMs()` 面公开给操作循环自检）；每会话恰一活授权由 F034 服务端保证
+    - 验证器契约测试用 loopback fixture，未连真实控制面（Mock 是唯一 CI 目标）
+  - Commit: 9428709（实现+测试+导出）
 - [x] F034 远程人工接管服务、短时凭证、访问隔离；T10（依赖 F011,F022,F025）— DONE（2026-11-27）
   - Dependencies: F011 DONE, F022 DONE, F025 DONE
   - Implementation files:
